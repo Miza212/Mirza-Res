@@ -3,120 +3,143 @@
 
 <head>
     <meta charset="UTF-8">
-
     <title>Mijn Portfolio</title>
-
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="syle.css">
-</head>
+    <script src="java.js"></script>
+ </head>
 
 <body>
 
     <header>
-  <nav class="navbar">
-
-        <a href="portfolio.html" class="logo">MC</a>
-
-        <ul class="nav-links">
-            <li><a href="portfolio.html">Home</a></li>
-            <li><a href="overmij.html">Over mij</a></li>
-            <li><a href="project.html">Projecten</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="opleding.html">Opleiding</a></li>
-        </ul>
-
-    </nav>
+        <nav class="navbar">
+            <a href="portfolio.html" class="logo">MC</a>
+            <ul class="nav-links">
+                <li><a href="portfolio.html">Home</a></li>
+                <li><a href="overmij.html">Over mij</a></li>
+                <li><a href="project.html">Projecten</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="opleding.html">Opleiding</a></li>
+            </ul>
+        </nav>
     </header>
-
 
     <main>
 
+        <h2>Tijd tot de inleverdatum</h2>
+        <p id="countdown"></p>
+
         <section class="intro">
-
             <div class="intro-tekst">
-
                 <h1>Over mijzelf</h1>
-
                 <p>
                     Hoi! Ik ben Mirza Canavar, 16 jaar oud en ik kom uit
                     Schiedam. Ik doe de opleiding Software Developer aan het
                     Techniek College Rotterdam. Op deze website laat ik meer
                     over mezelf zien, mijn opleiding en mijn interesses.
                 </p>
-
             </div>
 
-
             <div class="grote-afbeelding">
-
                 <img
                     src="images/software-engineering-banner2400.webp"
                     alt="Software development">
-
             </div>
-
         </section>
 
-
         <section class="kaarten">
-
             <div class="kaart">
-
                 <h2>Projecten</h2>
-
-                <p>
-                    Wil je mijn projecten zien?
-                    Klik dan op de projectpagina.
-                </p>
-
+                <p>Wil je mijn projecten zien? Klik dan op de projectpagina.</p>
             </div>
 
-
             <div class="kaart">
-
                 <h2>Over mij</h2>
-
-                <p>
-                    Ik ben Mirza Canavar, 16 jaar oud en volg de
-                    opleiding Software Developer.
-                </p>
-
+                <p>Ik ben Mirza Canavar, 16 jaar oud en volg de opleiding Software Developer.</p>
             </div>
-
 
             <div class="kaart">
-
                 <h2>Contact</h2>
-
-                <p>
-                    Wil je contact met mij opnemen?
-                    Bekijk dan mijn contactpagina.
-                </p>
-
+                <p>Wil je contact met mij opnemen? Bekijk dan mijn contactpagina.</p>
             </div>
-
         </section>
 
     </main>
 
+     <div class="light-mode">
+        <h2>Toggle Dark/Light Mode</h2>
+        <button id="btu" onclick="myFunction()">Toggle Light mode</button>
+    </div>
 
     <footer>
-
         <div class="footer-links">
-
             <a href="contact.html">Contact</a>
-
             <a href="overmij.html">Over mij</a>
-
         </div>
-
-        <p>
-            Copyright © 2026 Mirza Canavar
-        </p>
-
+        <p>Copyright © 2026 Mirza Canavar</p>
     </footer>
 
-</body>
+    <div id="cookie-banner">
+        <h3>🍪 Cookies</h3>
+        <p>
+            Wij gebruiken cookies om onze website te verbeteren.
+            Je kunt zelf kiezen welke cookies je accepteert.
+        </p>
+        <button onclick="acceptCookies()">Cookies Accepteren</button>
+        <button onclick="rejectCookies()">Cookies Weigeren</button>
+    </div>
 
+
+ <script>
+
+function acceptCookies() {
+  localStorage.setItem("cookieConsent", "all");
+  document.getElementById("cookie-banner").style.display = "none";
+}
+
+function rejectCookies() {
+  localStorage.setItem("cookieConsent", "rejected");
+  document.getElementById("cookie-banner").style.display = "none";
+}
+
+if (localStorage.getItem("cookieConsent")) {
+  document.getElementById("cookie-banner").style.display = "none";
+}
+
+function myFunction() {
+  let element = document.body;
+  element.classList.toggle("dark-mode");
+}
+
+document.querySelectorAll("img").forEach(function (img) {
+  img.addEventListener("mouseover", function () {
+    console.log("Hover over afbeelding:", img.alt);
+  });
+});
+
+const deadline = new Date("2026-12-18T23:59:00").getTime();
+
+function updateCountdown() {
+  const verschil = deadline - new Date().getTime();
+
+  if (verschil <= 0) {
+    document.getElementById("countdown").textContent = "De deadline is verstreken!";
+    return;
+  }
+
+  const dagen = Math.floor(verschil / (1000 * 60 * 60 * 24));
+  const uren = Math.floor((verschil / (1000 * 60 * 60)) % 24);
+  const minuten = Math.floor((verschil / (1000 * 60)) % 60);
+  const seconden = Math.floor((verschil / 1000) % 60);
+
+  document.getElementById("countdown").textContent =
+    dagen + " dagen, " + uren + " uur, " + minuten + " minuten en " + seconden + " seconden";
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
 </html>

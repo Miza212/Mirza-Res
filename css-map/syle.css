@@ -465,9 +465,18 @@ th {
 td {
     color: white;
 }
+@media (max-width: 768px) { 
+    .navbar {
+        width: 90%;
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 3px;
+    }
 
+    .nav-links {
+        flex-wrap: wrap;
+    }
 
-@media (max-width: 768px) {
     .intro,
     .about,
     .hobbysmain,
@@ -490,8 +499,12 @@ td {
         grid-template-columns: 1fr;
     }
 
+    .Eigenschap{
+        font-size: 0px;
+    }
+
     img {
-        max-width: 100%;
+        max-width: 100%;        
         height: auto;
     }
 }

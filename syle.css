@@ -467,7 +467,69 @@ td {
 }
 
 
-@media (max-width: 768px) {
+
+#cookie-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: white;
+  color: #222;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px #999;
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+#cookie-banner button {
+  padding: 12px 22px;
+  margin: 5px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #222;
+  color: white;
+}
+
+#cookie-banner button:hover {
+  opacity: 0.8;
+}
+
+
+.dark-mode {
+  background-color: rgb(255, 255, 255);
+  color: #8b6cff;
+}
+
+#btu{ 
+    background-color: #060811;
+    color: #ffffff;
+    padding: 5px;
+    
+}
+
+img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) { 
+    .navbar {
+        width: 90%;
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 3px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+    }
+
     .intro,
     .about,
     .hobbysmain,
@@ -490,8 +552,10 @@ td {
         grid-template-columns: 1fr;
     }
 
+
+
     img {
-        max-width: 100%;
+        max-width: 100%;        
         height: auto;
     }
 }
