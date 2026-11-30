@@ -465,16 +465,113 @@ th {
 td {
     color: white;
 }
-@media (max-width: 768px) { 
+
+
+
+#cookie-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: white;
+  color: #222;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px #999;
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+#cookie-banner button {
+  padding: 12px 22px;
+  margin: 5px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #222;
+  color: white;
+}
+
+#cookie-banner button:hover {
+  opacity: 0.8;
+}
+
+
+.dark-mode {
+  background-color: rgb(255, 255, 255);
+  color: #8b6cff;
+}
+
+#btu{ 
+    background-color: #060811;
+    color: #ffffff;
+    padding: 5px;
+    
+}
+
+#begroeting {
+    color: white;
+    font-size: 20px;
+    margin: 0;
+}
+
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+
+@media screen and (max-width: 768px) {
+
     .navbar {
         width: 90%;
         height: auto;
+        min-height: 80px;
+        display: flex;
         flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
         padding: 10px 3px;
     }
 
+    .hamburger {
+        display: block;
+    }
+
     .nav-links {
-        flex-wrap: wrap;
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+        padding: 15px 0;
+        margin-top: 20px;
+    }
+
+    .nav-links.actief {
+        display: flex;
+    }
+
+    .nav-links li {
+        list-style: none;
+        padding: 8px;
+    }
+
+    #begroeting {
+        font-size: 16px;
     }
 
     .intro,
@@ -499,17 +596,10 @@ td {
         grid-template-columns: 1fr;
     }
 
-    .Eigenschap{
-        font-size: 0px;
-    }
-
     img {
-        max-width: 100%;        
+        max-width: 100%;
         height: auto;
     }
+
 }
-
-
-
-
-
+    
