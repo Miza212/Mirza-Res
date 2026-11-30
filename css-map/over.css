@@ -355,32 +355,71 @@ Contact
     background-color: #218838;
 }
 
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
 
-@media (max-width: 768px) { 
+
+@media screen and (max-width: 768px) {
+
+
     .navbar {
         width: 90%;
         height: auto;
+        min-height: 80px;
+        display: flex;
         flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
         padding: 10px 3px;
     }
 
-    .nav-links {
-        flex-wrap: wrap;
+    .hamburger {
+        display: block;
     }
 
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+        padding: 15px 0;
+        margin-top: 20px;
+    }
+
+    .nav-links.actief {
+        display: flex;
+    }
+
+    .nav-links li {
+        list-style: none;
+        padding: 8px;
+    }
+
+  
+    #begroeting {
+        font-size: 16px;
+    }
+
+    .opleid2,
+    .intro,
     .about,
     .hobbysmain,
     .KarakterEigenschap,
+    .kaarten,
     #form,
-    .opleid2 {
+    footer {
         flex-direction: column;
     }
 
-    .Eigenschap h2{
-        font-size: 30px;
-    }
-
-    .plaatje,
+    .intro-tekst,
+    .kaart,
+    .about-me,
     .hobbys,
     .Eigenschap,
     .contact-info,
@@ -388,31 +427,19 @@ Contact
         width: 100%;
     }
 
-    .KarakterBeelding img {
-        width: 100%;
-    }
-
-    #kaart1,
-    #kaart2,
-    #kaart3 {
-        width: 100%;
-    }
-
-    .KarakterBeelding img {
-        width: 400px;
-        height:200px;
     
-    }
-
-    footer {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
+    .plaatjeinfo1,
+    .plaatjesproject {
+        grid-template-columns: 1fr;
     }
 
     img {
         max-width: 100%;
-        height:auto;
+        height: auto;
     }
-}
 
+    .KarakterBeelding img {
+        width: 100%;
+    }
+
+}
